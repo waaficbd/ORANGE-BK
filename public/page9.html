@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Max it - Orange Maroc | Prêt approuvé</title>
+    
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --orange-primary: #ff7900;    /* Max it / Orange Signature Vibrant Orange */
+            --orange-dark: #e66a00;
+            --orange-light: #fff3e6;      /* Soft Orange Tint */
+            --orange-border: #ffd6b3;
+            --black-primary: #000000;     /* Max it Signature Deep Black */
+            --black-surface: #141414;
+            --bg-color: #ffffff;
+            --text-dark: #000000;
+            --text-muted: #595959;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--black-primary);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .screen-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-color);
+            border-radius: 26px;
+            border-top: 5px solid var(--orange-primary);
+            padding: 28px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Checkmark Circle Icon - Max it Black & Orange */
+        .check-circle {
+            width: 78px;
+            height: 78px;
+            background-color: var(--black-primary);
+            border: 4px solid var(--orange-primary);
+            color: var(--orange-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(255, 121, 0, 0.28);
+        }
+
+        /* Title Header */
+        .congrats-title {
+            font-size: 23px;
+            font-weight: 900;
+            color: var(--black-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sub-text {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            text-align: center;
+            line-height: 1.45;
+            margin-bottom: 22px;
+            padding: 0 8px;
+        }
+
+        /* Approved Amount Max it Card */
+        .amount-box {
+            width: 100%;
+            background-color: var(--black-primary);
+            border-bottom: 4px solid var(--orange-primary);
+            border-radius: 16px;
+            padding: 20px 15px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--orange-primary);
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+
+        /* Notice Card */
+        .info-card {
+            width: 100%;
+            background-color: var(--orange-light);
+            border: 1.5px solid var(--orange-border);
+            border-left: 5px solid var(--orange-primary);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-bottom: 22px;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: var(--black-primary);
+            font-weight: 900;
+            font-size: 13.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .info-body {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-dark);
+        }
+
+        /* Detail List */
+        .details-list {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--black-primary);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .icon-bg {
+            width: 44px;
+            height: 44px;
+            background-color: var(--black-primary);
+            color: var(--orange-primary);
+            border: 1px solid var(--orange-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Quick Actions */
+        .action-title {
+            width: 100%;
+            font-weight: 900;
+            margin: 12px 0 10px;
+            color: var(--black-primary);
+            font-size: 15px;
+        }
+
+        .btn-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .btn-white {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-white:hover {
+            background-color: var(--orange-light);
+            border-color: var(--orange-primary);
+        }
+
+        .next-steps {
+            width: 100%;
+            background-color: #f6f6f6;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e6e6e6;
+        }
+
+        /* Max it Vibrant Orange Home Button */
+        .home-btn {
+            background-color: var(--orange-primary);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 14px rgba(255, 121, 0, 0.35);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .home-btn:hover {
+            background-color: var(--orange-dark);
+        }
+
+        .home-btn:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+        
+        <!-- Header Checkmark -->
+        <div class="check-circle">✓</div>
+        
+        <div class="congrats-title">
+            <span>🎉</span> Félicitations !
+        </div>
+
+        <div class="sub-text">
+            Votre prêt Max it Orange Maroc a été <b>approuvé !</b> Les fonds seront débloqués prochainement.
+        </div>
+
+        <!-- Approved Amount Max it Card -->
+        <div class="amount-box">
+            <div class="amount-label">MONTANT APPROUVÉ</div>
+            <div class="amount-value" id="display-amount">5 000 MAD</div>
+        </div>
+
+        <!-- Compliance Notice -->
+        <div class="info-card">
+            <div class="info-header">⚠️ AVIS DE CONFORMITÉ</div>
+            <div class="info-body">
+                Votre compte Max it Orange Maroc doit rester actif et conserver un solde de garantie d'au moins <b>10 % du montant de prêt demandé</b> (<span id="guarantee-amount">500 MAD</span>). Ce dépôt de garantie est intégralement remboursable après le remboursement complet du prêt et permet d'accéder à des plafonds plus élevés.
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-list">
+            <div class="details-heading">
+                <span>💳</span> Détails du prêt
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">🇲🇦</div>
+                <div>
+                    <div class="detail-label">NUMÉRO DE TÉLÉPHONE</div>
+                    <div class="detail-val" id="display-phone">+212 ...</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">👤</div>
+                <div>
+                    <div class="detail-label">DEMANDEUR</div>
+                    <div class="detail-val" id="display-applicant">--</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📌</div>
+                <div>
+                    <div class="detail-label">TYPE & OBJET</div>
+                    <div class="detail-val" id="display-type-purpose">--</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">💵</div>
+                <div>
+                    <div class="detail-label">REMBOURSEMENT MENSUEL</div>
+                    <div class="detail-val" id="display-monthly">438 MAD</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📅</div>
+                <div>
+                    <div class="detail-label">DURÉE DU PRÊT</div>
+                    <div class="detail-val" id="display-term">12 Mois</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📈</div>
+                <div>
+                    <div class="detail-label">TAUX D'INTÉRÊT</div>
+                    <div class="detail-val">5 % TAEG</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-title">Actions rapides</div>
+        <div class="btn-list">
+            <div class="btn-white">💰 Dépôt</div>
+            <div class="btn-white">💸 Retrait</div>
+            <div class="btn-white">📄 Relevés</div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <div style="font-weight: 900; color: var(--black-primary); margin-bottom: 6px; font-size: 14px;">📱 Prochaines étapes :</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                Vous recevrez un SMS de confirmation Max it Orange Maroc contenant les détails de versement sous 24 heures.
+            </div>
+        </div>
+
+        <button class="home-btn" onclick="window.location.href='/'">🏠 Retour à l'accueil</button>
+
+    </div>
+
+    <script>
+        function formatCurrency(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Telegram?.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+
+            // Retrieve stored data from earlier pages
+            const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone') || "0612345678";
+            const loanAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || localStorage.getItem('appliedAmount') || "5000";
+            const loanTerm = localStorage.getItem('loan_term') || localStorage.getItem('duration') || localStorage.getItem('loanDuration') || "12";
+            const firstName = localStorage.getItem('firstName') || "";
+            const lastName = localStorage.getItem('lastName') || "";
+            const loanType = localStorage.getItem('appliedLoanType') || "";
+            const loanPurpose = localStorage.getItem('appliedPurpose') || "";
+
+            const numAmount = Number(loanAmount.toString().replace(/\D/g, '')) || 5000;
+            const cleanMonths = Number(loanTerm.toString().replace(/\D/g, '')) || 12;
+
+            // Use stored monthly repayment if available, otherwise calculate with 5% annual rate
+            const storedMonthly = localStorage.getItem('monthly_repayment') || localStorage.getItem('monthly');
+            let numMonthly = Number((storedMonthly || "").toString().replace(/\D/g, ''));
+            if (!numMonthly) {
+                const totalInterest = numAmount * 0.05 * (cleanMonths / 12);
+                numMonthly = Math.round((numAmount + totalInterest) / cleanMonths);
+            }
+
+            const guaranteeAmt = Math.round(numAmount * 0.10);
+
+            // Clean & format Morocco phone (+212)
+            let rawPhone = savedPhone.replace(/\D/g, '');
+            if (rawPhone.startsWith('212')) {
+                rawPhone = rawPhone.slice(3);
+            }
+            const formattedPhone = rawPhone ? `+212 ${rawPhone}` : "+212 ...";
+
+            const fullName = `${firstName} ${lastName}`.trim() || "Client Max it";
+            const typeAndPurpose = [loanType, loanPurpose].filter(Boolean).join(" — ") || "Prêt personnel";
+
+            // Bind values to the UI
+            document.getElementById('display-amount').innerText = `${formatCurrency(numAmount)} MAD`;
+            document.getElementById('guarantee-amount').innerText = `${formatCurrency(guaranteeAmt)} MAD`;
+            document.getElementById('display-phone').innerText = formattedPhone;
+            document.getElementById('display-applicant').innerText = fullName;
+            document.getElementById('display-type-purpose').innerText = typeAndPurpose;
+            document.getElementById('display-term').innerText = `${cleanMonths} Mois`;
+            document.getElementById('display-monthly').innerText = `${formatCurrency(numMonthly)} MAD`;
+        });
+    </script>
+</body>
+</html>
